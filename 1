@@ -1,0 +1,149 @@
+import 'package:flutter/material.dart';
+
+class CalcultorPage extends StatefulWidget {
+  const CalcultorPage({super.key});
+
+  @override
+  State<CalcultorPage> createState() => _CalcultorPageState();
+}
+
+class _CalcultorPageState extends State<CalcultorPage> {
+  TextEditingController heightController = TextEditingController();
+  TextEditingController weightController = TextEditingController();
+  double results = 0;
+  
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('BMI Calculator'),
+        backgroundColor: Colors.purple,
+      ),
+      body: Padding(
+        padding: EdgeInsets.all(20),
+        child: Column(
+          children: [
+            TextField(
+              controller: heightController,
+              decoration: InputDecoration(
+                labelText: 'Height (cm)',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            SizedBox(height: 20),
+            TextField(
+              controller: weightController,
+              decoration: InputDecoration(
+                labelText: 'Weight (kg)',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: () {
+                double height = double.parse(heightController.text) / 100;
+                double weight = double.parse(weightController.text);
+                double bmi = weight / (height * height);
+                setState(() {
+                  results = bmi;
+                });
+              },
+              child: Text('Calculate BMI'),
+            ),
+            Text(results == 0 ? '' : results.toStringAsFixed(2)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+
+
+
+
+import 'package:bmi_calculator/home.dart';
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MainApp());
+}
+
+class MainApp extends StatelessWidget {
+  const MainApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      theme: ThemeData(primarySwatch: Colors.purple),
+      home: HomePage(),
+    );
+  }
+}
+
+
+
+name: bmi_calculator
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.7.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/bmi.jpg
+
+
+
+
+import 'package:bmi_calculator/calculator.dart';
+import 'package:flutter/material.dart';
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('BMI Calculator'),
+        backgroundColor: Colors.purple,
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              'BMI Calculator',
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 5),
+            Image.asset('assets/bmi.jpg', width: 350, height: 350),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => CalcultorPage()),
+                );
+              },
+              child: Text('Start'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
